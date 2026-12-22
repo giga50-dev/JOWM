@@ -25,13 +25,17 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Restore NuGet packages
-        run: msbuild JOWM.csproj /t:Restore
+        run: >
+          msbuild JOWM.csproj
+          /t:Restore
+          /p:RuntimeIdentifier=win10-aot
 
       - name: Build ARM
         run: >
           msbuild JOWM.csproj
           /p:Configuration=Release
           /p:Platform=ARM
+          /p:RuntimeIdentifier=win10-aot
           /p:AppxPackageSigningEnabled=false
           /p:GenerateAppxPackageOnBuild=true
           /m

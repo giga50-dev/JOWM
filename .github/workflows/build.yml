@@ -1,3 +1,4 @@
+
 name: Build JOWM
 
 on:
@@ -11,7 +12,8 @@ jobs:
     runs-on: windows-2022
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Download Java ME runtime
         uses: actions/checkout@v4
@@ -19,18 +21,20 @@ jobs:
           repository: Rosabis/J2meJS
           path: Assets/J2meJS
 
-      - uses: microsoft/setup-msbuild@v2
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        run: msbuild JOWM.csproj /t:Restore
 
       - name: Build ARM
-        shell: pwsh
-        run: |
-          msbuild JOWM.csproj `
-            /p:Configuration=Release `
-            /p:Platform=ARM `
-            /p:OutputPath=bin/ARM/Release/ `
-            /p:AppxPackageSigningEnabled=false `
-            /p:GenerateAppxPackageOnBuild=true `
-            /m
+        run: >
+          msbuild JOWM.csproj
+          /p:Configuration=Release
+          /p:Platform=ARM
+          /p:AppxPackageSigningEnabled=false
+          /p:GenerateAppxPackageOnBuild=true
+          /m
 
       - name: Upload APPX
         uses: actions/upload-artifact@v4
@@ -40,3 +44,4 @@ jobs:
             **/*.appx
             **/*.appxbundle
           if-no-files-found: error
+          

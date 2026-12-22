@@ -22,6 +22,8 @@
     <MinimumVisualStudioVersion>14</MinimumVisualStudioVersion>
     <VisualStudioVersion>17.0</VisualStudioVersion>
 
+    <RuntimeIdentifiers>win10-aot</RuntimeIdentifiers>
+
     <BaseOutputPath>bin\</BaseOutputPath>
     <OutputPath>bin\ARM\Release\</OutputPath>
     <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
@@ -51,7 +53,6 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
-
     <Compile Include="MainPage.xaml.cs">
       <DependentUpon>MainPage.xaml</DependentUpon>
     </Compile>
@@ -67,9 +68,7 @@
     </Page>
 
     <None Include="Package.appxmanifest" />
-
     <Content Include="Assets\**\*" />
-
     <Content Include="Properties\Default.rd.xml" />
   </ItemGroup>
 

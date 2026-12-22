@@ -1,0 +1,12 @@
+<Page x:Class="JOWM.MainPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:JOWM" Background="#101116">
+  <Grid Padding="12" RowSpacing="10">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TextBlock Text="JOWM" FontSize="28" FontWeight="SemiBold" Foreground="White" />
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+      <Button x:Name="InstallButton" Content="Установить JAR" Click="InstallButton_Click" />
+      <Button Content="Обновить" Click="RefreshButton_Click" />
+    </StackPanel>
+    <WebView x:Name="RuntimeView" Grid.Row="2" />
+    <TextBlock x:Name="StatusText" Grid.Row="3" Text="Java ME runtime загружается" Foreground="#BBBBBB" TextWrapping="Wrap" />
+  </Grid>
+</Page>

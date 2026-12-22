@@ -1,0 +1,44 @@
+name: Build JOWM
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Download JOWM
+        uses: actions/checkout@v4
+
+      - name: Download Java ME runtime
+        uses: actions/checkout@v4
+        with:
+          repository: Rosabis/J2meJS
+          path: Assets/J2meJS
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build ARM
+        shell: pwsh
+        run: |
+          msbuild JOWM.csproj `
+            /p:Configuration=Release `
+            /p:Platform=ARM `
+            /p:AppxPackageSigningEnabled=false `
+            /p:GenerateAppxPackageOnBuild=true `
+            /m
+
+      - name: Upload APPX
+        uses: actions/upload-artifact@v4
+        with:
+          name: JOWM-ARM
+          path: |
+            **/*.appx
+            **/*.appxbundle
+            **/*.cer
+          if-no-files-found: error

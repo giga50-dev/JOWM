@@ -24,21 +24,16 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Restore NuGet packages
-        run: >
-          msbuild JOWM.csproj
-          /t:Restore
-          /p:RuntimeIdentifier=win10-aot
+      - name: Clear NuGet cache
+        run: nuget locals all -clear
+
+      - name: Restore packages
+        run: |
+          msbuild JOWM.csproj /t:Restore /p:RestoreForce=true /p:RuntimeIdentifier=win10-aot
 
       - name: Build ARM
-        run: >
-          msbuild JOWM.csproj
-          /p:Configuration=Release
-          /p:Platform=ARM
-          /p:RuntimeIdentifier=win10-aot
-          /p:AppxPackageSigningEnabled=false
-          /p:GenerateAppxPackageOnBuild=true
-          /m
+        run: |
+          msbuild JOWM.csproj /p:Configuration=Release /p:Platform=ARM /p:RuntimeIdentifier=win10-aot /p:AppxPackageSigningEnabled=false /p:GenerateAppxPackageOnBuild=true /m
 
       - name: Upload APPX
         uses: actions/upload-artifact@v4
